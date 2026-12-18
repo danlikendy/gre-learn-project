@@ -1,0 +1,4 @@
+[submodule "atlas"]
+	path = atlas
+	url = https://github.com/ivkiwi/word-atlas.git
+	branch = russian-edition

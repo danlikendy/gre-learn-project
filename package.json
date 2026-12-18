@@ -1,0 +1,10 @@
+{
+  "name": "gre-learn-project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "git submodule update --init --depth 1 && npm ci --prefix atlas",
+    "build": "node build.mjs",
+    "start": "python3 -m http.server 5188 --bind 127.0.0.1 --directory dist"
+  }
+}

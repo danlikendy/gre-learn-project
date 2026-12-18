@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRE General Test · Word Atlas</title>
+<script>
+  const theme = new URLSearchParams(location.search).get('theme')
+  const preference = matchMedia('(prefers-color-scheme: dark)')
+  function setTheme() {
+    document.documentElement.dataset.theme =
+      theme === 'light' || theme === 'dark' ? theme : preference.matches ? 'dark' : 'light'
+  }
+  setTheme()
+  preference.addEventListener?.('change',setTheme)
+</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="select.css">
+<header><a href="../#/">‹ Атлас слов</a><a href="./" id="home">GRE General Test</a></header>
+<main></main>
+<footer><a href="https://www.ets.org/gre/test-takers/general-test/prepare.html">Официальные задания GRE ↗</a>
+<p>Word Atlas contributors · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Русская адаптация с дополнительными упражнениями</p></footer>
+<script type="module" src="app.js"></script>
+</html>

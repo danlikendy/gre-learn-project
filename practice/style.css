@@ -1,0 +1,156 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: light;
+  --correct: #4b6b45;
+  --paper: #f6f1e7;
+  --paper-2: #eee7d9;
+  --card: #fffdf8;
+  --ink: #1a2035;
+  --ink-2: #434b65;
+  --line-strong: #d6cdbf;
+  --terra-ink: #a8432a;
+  --gold: #95562c;
+  --chart-secondary: #5f88a8;
+  --gutter: 20px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --correct: #a6c89a;
+  --paper: #0d1120;
+  --paper-2: #1e263b;
+  --card: #131a2b;
+  --ink: #f2ebdd;
+  --ink-2: #c8c1b3;
+  --line-strong: #394258;
+  --terra-ink: #f29a7b;
+  --gold: #efc888;
+  --chart-secondary: #8ab6d5;
+}
+body {
+  margin: auto;
+  max-width: 1200px;
+  padding: 0 var(--gutter);
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 system-ui;
+  overflow-wrap: anywhere;
+}
+header, nav, .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+header, footer { padding: 20px 0; font-size: .9375rem }
+header { border-bottom: 1px solid var(--line-strong) }
+footer { margin-top: 48px; border-top: 1px solid var(--line-strong); color: var(--ink-2) }
+a, small, time { color: var(--terra-ink); text-underline-offset: 4px }
+header a, nav a { text-decoration: none }
+h1, h2 { font-family: Georgia, serif; line-height: 1.15; font-weight: 500 }
+h1 { font-size: clamp(2.1rem,5vw,3.75rem); margin: 32px 0 24px }
+h2 { font-size: 1.75rem; margin: 0 0 12px }
+.grid { display: grid; gap: 20px; margin-top: 24px; grid-template-columns: minmax(0,1fr) }
+.grid > * { min-width: 0 }
+section, article, details {
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--card);
+  margin: 0;
+}
+.passage > * + *, main > details, section > article + * { margin-top: 18px }
+section > article, details article { padding: 0; border: 0 }
+details article { margin-top: 16px }
+nav a, button {
+  cursor: pointer;
+  padding: 11px 18px;
+  border-radius: 24px;
+  background: var(--terra-ink);
+  color: var(--paper);
+  font: 600 .9375rem/1.5 system-ui;
+  border: 0;
+  min-height: 44px;
+}
+nav a { color: var(--ink); background: var(--paper-2) }
+button:disabled { opacity: .65; cursor: default }
+button:hover, nav a:hover { filter: brightness(1.08) }
+:focus-visible { outline: 2px solid var(--terra-ink); outline-offset: 3px }
+input, textarea, select {
+  background-color: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+  margin: 8px 0 0;
+}
+input[type=checkbox] { width: auto; margin-right: 10px; accent-color: var(--terra-ink) }
+label, output, audio { display: block; margin: 16px 0; max-width: 100% }
+label:first-child, section > p:first-child { margin-top: 0 }
+output { color: var(--terra-ink) }
+output:empty { display: none }
+textarea { resize: vertical }
+article, pre { white-space: pre-wrap; font: 1.15rem/1.65 Georgia,serif }
+pre { font: 1rem/1.5 monospace; text-align: center }
+summary { cursor: pointer }
+time { font-variant-numeric: tabular-nums; font-size: 1.35rem }
+table { border-collapse: collapse; width: 100%; table-layout: fixed }
+td, th { border: 1px solid var(--line-strong); padding: 6px; text-align: center }
+@media (min-width: 1000px) { :root { --gutter: 32px } }
+@media (min-width: 52em) {
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .passage { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow: auto; align-self: start }
+}
+@media (max-width: 31em) {
+  nav button { width: 100% }
+  .row { font-size: .8rem; gap: 4px }
+}
+/* Academic dashboard and responsive answer controls */
+[hidden] { display: none !important }
+.intro, .skill-description { color: var(--ink-2) }
+.dashboard { align-items: start }
+.skill-card { padding: clamp(16px, 2.4vw, 28px) }
+.progress-line { display: flex; align-items: center; gap: 12px; margin-bottom: 18px }
+.progress-line progress { width: 100%; height: 8px; accent-color: var(--terra-ink) }
+.progress-line small { white-space: nowrap }
+.lesson-group { border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; padding: 12px 0; background: transparent }
+.lesson-group summary { font-weight: 600; padding: 3px 0 }
+.lesson-list, .resource-list { margin: 8px 0 0; padding: 0; list-style: none }
+.lesson-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-strong) }
+.lesson-list li:last-child { border: 0 }
+.lesson-link { min-width: 0; color: var(--ink); text-decoration-color: var(--line-strong) }
+.lesson-link:hover { color: var(--terra-ink); text-decoration-color: currentColor }
+.lesson-status { flex-shrink: 0; max-width: 45%; text-align: right; font-size: .85rem; color: var(--ink-2) }
+.resources { margin-top: 24px }
+.resource-list li { padding: 12px 0 }
+.resource-list p { margin: 4px 0 0; color: var(--ink-2); font-size: .95rem }
+.reading-material h2, form section > h2 { font-size: 1.35rem }
+.reading-material > details { border: 0; padding: 12px 0 0 }
+.reading-material > h2 { margin-bottom: 16px }
+.question { min-width: 0; margin: 0 0 18px }
+.question label { margin: 0 }
+fieldset.question { min-inline-size: 0; padding: 12px; border: 1px solid var(--line-strong); border-radius: 12px }
+fieldset.question legend { max-width: 100%; padding: 0 4px }
+.choices { display: grid; gap: 6px }
+.choices label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 7px; border-radius: 8px; cursor: pointer }
+.choices label:hover, .choices label:has(:checked) { background: var(--paper-2) }
+.choices input { flex: 0 0 1.15em; height: 1.15em; margin: 0 }
+.feedback { font-size: .92rem; margin-top: 8px; line-height: 1.45 }
+.question[data-correct="true"] .feedback { color: var(--correct) }
+main > .row, nav, #map, main > h2 { margin-block: 22px }
+.row h2 { margin: 0 }
+.soft { color: var(--ink); background: var(--paper-2) }
+#map { display: flex; flex-wrap: wrap; gap: 8px }
+#map button { padding: 6px; min-width: 44px }
+[aria-current="true"] { outline: 2px solid var(--terra-ink); outline-offset: 2px }
+.choices label { margin: 0 }
+.choices input { width: 1.15em; accent-color: var(--terra-ink) }
+article table { font: 1rem/1.4 system-ui }
+pre { white-space: pre-wrap; text-align: left; font: 1.1rem/1.65 Georgia,serif }
+#calc { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; max-width:320px }
+#calc output { grid-column:1/-1; text-align:right; font-size:1.4rem }
+#calc button { padding: 6px }
