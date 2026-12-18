@@ -1,3 +1,4 @@
+import {initWords} from './words.js'
 import {courses,sections,issues,grade,solution,countWords} from './course.js'
 const $=s=>document.querySelector(s)
 const main=$('main')
@@ -49,14 +50,16 @@ function dashboard(){
   ${card('Пробный экзамен','5 секций · 1 ч 58 мин',['mock'],group('GRE General Test',[link('mock','Полный вариант')])+
   '<p>Эссе, затем две пары Verbal и Quant. Вариант фиксированный, без адаптации сложности. Задания те же, что в тренировках. Для диагностики начните с пробника.</p>')}
   </div>
+  <details id="words"><summary>Лексика Verbal · 25 слов</summary><p>Вспомните перевод и раскройте слово, чтобы проверить себя.</p><input type="search" placeholder="Слово или перевод" aria-label="Поиск в лексике Verbal"><div></div></details>
   <details><summary>Как заниматься в течение месяца</summary>
   <p>1-я неделя. Пройдите пробник. Разделите ошибки на три группы — незнакомое слово, неверный ход решения и нехватка времени.</p>
   <p>2-я неделя. В Text Completion сначала закройте варианты и предскажите смысл пропуска. В Sentence Equivalence проверьте, что оба слова дают одинаковый смысл в контексте. Повторяйте слова в атласе.</p>
   <p>3-я неделя. В Quantitative Comparison проверяйте ноль, дроби и отрицательные числа, если они допустимы. Для таблиц сначала определите базу процента. Перерешайте ошибки без подсказок.</p>
   <p>4-я неделя. Напишите два эссе на время. Для независимой проверки используйте новый вариант ETS POWERPREP.</p></details>
   <details><summary>Официальные материалы ETS</summary><ul class="resource-list">
-  ${[['test-structure','Структура и время'],['verbal-reasoning','Verbal Reasoning'],['quantitative-reasoning','Quantitative Reasoning'],['analytical-writing','Analytical Writing'],['powerprep','Пробные тесты POWERPREP']].map(([path,name])=>`<li><a href="https://www.ets.org/gre/test-takers/general-test/prepare/${path}.html" target="_blank" rel="noopener">${name} ↗</a></li>`).join('')}
+  ${[['test-structure','Структура и время'],['content/verbal-reasoning','Verbal Reasoning'],['content/quantitative-reasoning','Quantitative Reasoning'],['content/analytical-writing','Analytical Writing'],['powerprep','Пробные тесты POWERPREP']].map(([path,name])=>`<li><a href="https://www.ets.org/gre/test-takers/general-test/prepare/${path}.html" target="_blank" rel="noopener">${name} ↗</a></li>`).join('')}
   </ul></details>`
+  initWords($("#words"))
 }
 function show(){
   if(!course) return dashboard()

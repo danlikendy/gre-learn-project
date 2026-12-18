@@ -44,6 +44,10 @@ try {
   await page.click('.academic-entry a')
   await page.waitForSelector('.dashboard')
   await fits()
+  await page.click('#words > summary')
+  await page.fill('#words input','скрупулёзный')
+  assert.equal(await page.textContent('#words div summary'),'meticulous')
+  await page.click('#words > summary')
   page.on('dialog',d=>d.accept())
   await page.click('a[href*="exercise=mock"]')
   for(let i=0;i<5;i++){
