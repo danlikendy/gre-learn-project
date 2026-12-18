@@ -2,7 +2,6 @@ name: GRE Pages
 on:
   push:
     branches: [main]
-    paths-ignore: ['.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +26,8 @@ jobs:
       - run: npm run build
         env:
           ATLAS_BASE: /gre-learn-project/
+      - run: atlas/node_modules/.bin/playwright install --with-deps chromium
+      - run: node smoke.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
