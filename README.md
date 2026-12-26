@@ -1,5 +1,7 @@
 # GRE General Test · Атлас слов
 
+[Как разобрать результаты тренировки](https://danlikendy.github.io/gre-learn-project/practice/study.html) · Интерактивный разбор без пересчёта в официальный балл.
+
 [Атлас](https://danlikendy.github.io/gre-learn-project/) · [Практика](https://danlikendy.github.io/gre-learn-project/practice/)
 
 На экране «Сегодня» выберите «GRE General Test · Практика по 3 разделам». Для диагностики начните с полного варианта. Тематические тренировки используют его же вопросы. Прогресс хранится локально в выбранном профиле браузера.
