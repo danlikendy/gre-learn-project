@@ -26,3 +26,9 @@ test('numeric entries',()=>{
 test('integrate current atlas',{skip:!existsSync('atlas/src/App.tsx')},()=>{
   assert.match(integrateAtlas(readFileSync('atlas/src/App.tsx','utf8')),/GRE General Test/)
 })
+
+test('numeric entry requires exactly one decimal or integer fraction',()=>{
+  const q={type:'Numeric Entry',key:['0.5']}
+  for(const invalid of [['1/2','0'],['1.5/3'],[['0.5']]]) assert(!grade(q,invalid))
+  for(const valid of [[0.5],['1/2'],['.5']]) assert(grade(q,valid))
+})

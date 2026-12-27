@@ -32,8 +32,10 @@ for(const bank of [verbal,quant]){
 export function grade(q,answer){
   if(!Array.isArray(answer)) return false
   if(q.type==='Numeric Entry'){
+    if(answer.length!==1 || !['string','number'].includes(typeof answer[0])) return false
     const s=String(answer[0]).trim().replace(',','.').replace('−','-')
     if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/\d+)?$/.test(s)) return false
+    if(s.includes('/') && s.includes('.')) return false
     const [a,b=1]=s.split('/').map(Number)
     return b>0 && Number.isFinite(b) && Math.abs(a/b-Number(q.key[0]))<1e-10
   }
